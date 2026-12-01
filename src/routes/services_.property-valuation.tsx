@@ -6,7 +6,7 @@ import { ProcessSteps } from "@/components/site/ProcessTimelines";
 
 const TITLE = "Property Valuation — Empaneled with 8 Banks & Financial Institutions | Modern Edge";
 const DESC =
-  "200+ property valuations completed since 2024. Modern Edge is empaneled with commercial banks, finance companies and microfinances across Nepal for land, building and asset valuation.";
+  "200+ property valuations completed since 2024. Bank-empaneled valuation in Koshi Province, with property valuation for overseas study documentation and NFRS industrial asset reporting across Nepal.";
 const URL = "https://modernedge.com.np/services/property-valuation";
 
 export const Route = createFileRoute("/services_/property-valuation")({
@@ -79,11 +79,11 @@ function PropertyValuationPage() {
           <>
             Property Valuation.
             <span className="block text-ink-muted italic font-normal">
-              Trusted by banks across Nepal.
+              For finance, overseas study & industry.
             </span>
           </>
         }
-        intro="Accurate, technically grounded property assessments for residential, commercial, industrial and institutional assets — prepared in accordance with bank and professional valuation reporting standards."
+        intro="Property valuation for bank and financial institution requirements in Koshi Province, and for overseas study, university and visa documentation across Nepal. We also provide industrial asset valuation for small and large industries nationwide to support NFRS financial reporting."
         meta={
           <div className="text-[11px] uppercase tracking-[0.24em] text-ink-muted space-y-2">
             <div>Commercial Banks</div>
@@ -149,7 +149,7 @@ function PropertyValuationPage() {
         </div>
       </Section>
 
-      <Section id="process" eyebrow="Valuation process" title="Five steps to a bank-ready report.">
+      <Section id="process" eyebrow="Valuation process" title="Five steps to your valuation report.">
         <ProcessSteps process="valuation" />
       </Section>
 

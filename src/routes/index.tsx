@@ -56,30 +56,27 @@ function HomePage() {
         <div className="grid gap-12 lg:gap-x-8 lg:gap-y-0 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5 min-w-0">
             <div className="relative rounded-[20px] border border-hairline bg-surface p-10 md:p-14">
-              <div className="eyebrow">Est. 2024</div>
-              <div className="mt-6 font-serif text-[64px] md:text-[88px] leading-[0.95] tracking-[-0.02em] text-primary">
-                19<span className="text-ink">+</span>
+              <div className="eyebrow">Modern Edge</div>
+              <div className="mt-6 font-serif text-3xl md:text-4xl leading-tight text-primary">
+                Architects, engineers,<br />valuers &amp; builders.
               </div>
-              <div className="mt-3 text-[13px] uppercase tracking-[0.24em] text-ink-muted">
-                Years of combined professional experience
-              </div>
+              <p className="mt-5 text-[15px] leading-[1.75] text-ink-muted">
+                From the first consultation to site decisions and final documentation,
+                our directors bring design, engineering and practical project experience together.
+              </p>
 
               <div className="mt-10 grid grid-cols-2 gap-8 border-t border-hairline pt-8">
                 <div>
-                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink">
-                    08
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-ink">
+                    Technical leadership
                   </div>
-                  <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-ink-muted">
-                    Core services
-                  </div>
+                  <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">Direct access to our experienced directors.</p>
                 </div>
                 <div>
-                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink">
-                    02
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-ink">
+                    Coordinated delivery
                   </div>
-                  <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-ink-muted">
-                    Offices in Nepal
-                  </div>
+                  <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">Design and engineering under one accountable team.</p>
                 </div>
               </div>
 

@@ -4,6 +4,7 @@ import { Section } from "@/components/site/Section";
 import { Founders } from "@/components/site/Founders";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { PageHeader } from "@/components/site/PageHeader";
+import { CountUp } from "@/components/site/CountUp";
 
 
 const ABOUT_TITLE = "About — Modern Edge Engineering Consultancy | Nepal";
@@ -57,18 +58,18 @@ function AboutPage() {
             <div className="rounded-[20px] border border-hairline bg-surface p-10 md:p-14">
               <div className="eyebrow">Est. 2024 · Nepal</div>
               <div className="mt-6 font-serif text-[64px] md:text-[88px] leading-[0.95] tracking-[-0.02em] text-brand">
-                19<span className="text-ink">+</span>
+                <CountUp value={19} suffix="+" suffixClassName="text-ink" />
               </div>
               <div className="mt-3 text-[13px] uppercase tracking-[0.24em] text-ink-muted">
                 Years of combined professional experience
               </div>
               <div className="mt-10 grid grid-cols-2 gap-8 border-t border-hairline pt-8">
                 <div>
-                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink">08</div>
+                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink"><CountUp value={8} digits={2} /></div>
                   <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-ink-muted">Core services</div>
                 </div>
                 <div>
-                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink">02</div>
+                  <div className="font-serif text-3xl tracking-[-0.01em] text-ink"><CountUp value={2} digits={2} /></div>
                   <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-ink-muted">Offices in Nepal</div>
                 </div>
               </div>

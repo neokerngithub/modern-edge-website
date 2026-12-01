@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Phone } from "lucide-react";
 import hero from "@/assets/hero-architecture.jpg";
+import { CountUp } from "./CountUp";
 
 const INDEX = [
   { k: "08", v: "Core services" },
@@ -60,10 +61,10 @@ export function Hero() {
           </p>
 
           <p className="mt-7 max-w-2xl text-[15px] md:text-[17px] leading-[1.7] text-white/80">
-            Licensed engineering consultancy, construction management and certified property valuation.
-            Headquartered in Koshi Province with nationwide service delivery — covering bank-empaneled
-            valuation across Koshi Province, student visa &amp; embassy property valuation, and
-            NFRS-compliant industrial asset valuation across Nepal.
+            Construction services and property valuation, supported by architecture,
+            structural &amp; civil engineering, and interior, exterior &amp; landscape design.
+            Based in Koshi Province, we work with homeowners, businesses and institutions
+            across Nepal, with experienced directors guiding each engagement.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-3">
@@ -103,7 +104,7 @@ export function Hero() {
               }`}
             >
               <div className="font-display text-2xl md:text-3xl text-white tracking-tight">
-                {s.k}
+                <CountUp value={parseInt(s.k, 10)} digits={s.k.startsWith("0") ? 2 : 1} suffix={s.k.endsWith("+") ? "+" : ""} />
               </div>
               <div className="mt-2 text-[10px] uppercase tracking-[0.28em] text-white/55">
                 {s.v}

@@ -3,6 +3,7 @@ import { ArrowUpRight, BadgeCheck, Landmark, Building, HandCoins } from "lucide-
 import { Section } from "@/components/site/Section";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ProcessSteps } from "@/components/site/ProcessTimelines";
+import { CountUp } from "@/components/site/CountUp";
 
 const TITLE = "Property Valuation — Empaneled with 8 Banks & Financial Institutions | Modern Edge";
 const DESC =
@@ -101,7 +102,7 @@ function PropertyValuationPage() {
               Trust Record
             </div>
             <div className="mt-8 font-display font-light text-6xl md:text-7xl tracking-[-0.03em] text-white">
-              200+
+              <CountUp value={200} suffix="+" />
             </div>
             <p className="mt-4 text-lg md:text-xl text-white/85 max-w-md">
               Successful Property Valuations Completed Since 2024

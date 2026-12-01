@@ -1,24 +1,57 @@
 import { Star, ExternalLink, PenLine } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const REVIEWS_URL =
   "https://www.google.com/maps/place/Modern+Edge+Architects+And+Engineers+Pvt.+Ltd./@26.5622764,87.2795168,18z/data=!3m1!4b1!4m6!3m5!1s0x39ef73000c701611:0x4933fb4fa8b43ffb!8m2!3d26.562275!4d87.2802605!16s%2Fg%2F11lcttpltj";
 const WRITE_REVIEW_URL =
   "https://search.google.com/local/writereview?placeid=ChIJERFwDABz7zkR-z-0qE_7M0k";
 
-/**
- * Real Google reviews for Modern Edge Architects & Engineers Pvt. Ltd.
- * This section is intentionally free of fabricated / placeholder testimonials.
- * When real reviews are pulled (via Google Places API / Business Profile API /
- * an approved widget), populate the array below and the cards will render.
- */
+// Selected reviews transcribed verbatim from client-supplied Google screenshots.
+// These are curated quotations, not an automatically synchronized review feed.
 type Review = {
   author: string;
   rating: number;
-  date?: string;
+  localGuide?: boolean;
+  translated?: boolean;
   text: string;
 };
 
-const REVIEWS: Review[] = [];
+const REVIEWS: Review[] = [
+  {
+    author: "Gauri Mandal",
+    rating: 5,
+    text: "Excellent service from start to finish! They handled my property valuation for a bank home loan, house design, and construction. Their all-in-one service made everything convenient and hassle-free. A professional and reliable team that I highly recommend!",
+  },
+  {
+    author: "Khalid Hussain",
+    rating: 5,
+    translated: true,
+    text: "I am very grateful to have been able to get all kinds of modern facilities related to mapping and construction from Experience Civil Engineer 🙏",
+  },
+  {
+    author: "Sandeep Pokharel",
+    rating: 5,
+    localGuide: true,
+    text: "They're a top choice for anyone looking for modern, environmentally conscious architecture and engineering.",
+  },
+  {
+    author: "Saurav Koirala",
+    rating: 5,
+    localGuide: true,
+    text: "Brilliant young minds very insightful and talented.",
+  },
+  {
+    author: "Paras Lawati",
+    rating: 5,
+    text: "If you are searching for the best. You are in the perfect place. These guys won't make you feel regret.",
+  },
+  {
+    author: "rabin shrestha",
+    rating: 5,
+    localGuide: true,
+    text: "energetic young engineers & architects trying to do some good work in the engineering field.",
+  },
+];
 
 function GoogleG({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -38,7 +71,8 @@ function Stars({ value }: { value: number }) {
         <Star
           key={i}
           size={16}
-          className={i < Math.round(value) ? "fill-[#FBBC04] text-[#FBBC04]" : "text-hairline"}
+          aria-hidden="true"
+          className={i < Math.round(value) ? "fill-rating text-rating" : "text-hairline"}
         />
       ))}
     </div>
@@ -50,7 +84,7 @@ export function Testimonials() {
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6 items-start">
       {/* Rating summary card */}
       <div className="lg:col-span-5 min-w-0">
-        <div className="rounded-[24px] border border-hairline bg-card p-8 md:p-10 shadow-[0_1px_0_rgba(0,0,0,0.03),0_20px_50px_-30px_rgba(0,0,0,0.15)]">
+        <div className="rounded-[24px] border border-hairline bg-card p-8 md:p-10 shadow-card">
           <div className="flex items-center gap-3">
             <GoogleG className="h-7 w-7" />
             <div className="text-[11px] uppercase tracking-[0.24em] text-ink-muted">
@@ -75,77 +109,57 @@ export function Testimonials() {
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Button asChild className="interactive-press h-auto whitespace-normal rounded-full bg-inverse px-5 py-3 text-[13px] text-inverse-foreground hover:bg-primary hover:text-primary-foreground">
             <a
               href={REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="interactive-press inline-flex items-center justify-center gap-2 rounded-full bg-inverse px-5 py-3 text-[13px] font-medium text-white hover:bg-primary"
             >
               View all reviews on Google <ExternalLink size={13} />
             </a>
+            </Button>
+            <Button asChild variant="outline" className="interactive-press h-auto whitespace-normal rounded-full border-hairline bg-transparent px-5 py-3 text-[13px] text-ink hover:border-ink hover:bg-surface hover:text-ink">
             <a
               href={WRITE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="interactive-press inline-flex items-center justify-center gap-2 rounded-full border border-hairline px-5 py-3 text-[13px] font-medium text-ink hover:border-ink"
             >
               <PenLine size={13} /> Write a review
             </a>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Reviews column */}
       <div className="lg:col-span-7 min-w-0">
-        {REVIEWS.length === 0 ? (
-          <div className="rounded-[24px] border border-dashed border-hairline bg-surface p-8 md:p-10">
-            <div className="flex items-center gap-3">
-              <GoogleG className="h-6 w-6" />
-              <div className="text-[11px] uppercase tracking-[0.24em] text-ink-muted">
-                Live reviews
-              </div>
-            </div>
-            <h3 className="mt-6 font-display font-light text-2xl md:text-3xl leading-[1.15] tracking-[-0.02em] text-ink">
-              Read our reviews on Google.
-            </h3>
-            <p className="mt-4 text-[14.5px] leading-[1.7] text-ink-muted">
-              We display only reviews published on our official Google Business
-              Profile — never fabricated testimonials. Open our profile to see
-              every client review, reply and photo.
-            </p>
-            <div className="mt-8">
-              <a
-                href={REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="interactive-press inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[13px] font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Open Google Business Profile <ExternalLink size={13} />
-              </a>
-            </div>
-          </div>
-        ) : (
           <div className="grid gap-5 sm:grid-cols-2">
-            {REVIEWS.map((r, i) => (
+            {REVIEWS.map((r) => (
               <article
-                key={i}
-                className="group interactive-card rounded-[20px] border border-hairline bg-card p-7 shadow-[0_1px_0_rgba(0,0,0,0.03)]"
+                key={r.author}
+                aria-label={`Google review by ${r.author}`}
+                className="flex min-w-0 flex-col rounded-[20px] border border-hairline bg-card p-6 shadow-card transition-colors duration-300 motion-reduce:transition-none hover:border-primary/40 md:p-7"
               >
                 <div className="flex items-center justify-between">
                   <Stars value={r.rating} />
                   <GoogleG className="h-4 w-4 opacity-80" />
                 </div>
-                <p className="mt-5 text-[14px] leading-[1.7] text-ink">
-                  “{r.text}”
-                </p>
-                <div className="mt-6 flex items-center justify-between text-[12px] text-ink-muted border-t border-hairline pt-4">
-                  <span className="font-medium text-ink">{r.author}</span>
-                  {r.date && <span>{r.date}</span>}
+                <blockquote className="mt-5 flex-1 text-[14px] leading-[1.7] text-ink">
+                  <p>“{r.text}”</p>
+                  {r.translated && <p className="mt-3 text-[11px] text-ink-muted">Translated by Google from Nepali</p>}
+                </blockquote>
+                <div className="mt-6 border-t border-hairline pt-4 text-[12px] text-ink-muted">
+                  <p className="font-medium text-ink">{r.author}</p>
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                    <span>{r.localGuide ? "Local Guide" : "Google review"}</span>
+                    <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" aria-label={`Read reviews on Google, including ${r.author}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                      View on Google <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
-        )}
       </div>
     </div>
   );

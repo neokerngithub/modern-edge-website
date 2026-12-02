@@ -1,4 +1,5 @@
-import { Star, ExternalLink, PenLine } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Star, ExternalLink, PenLine, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const REVIEWS_URL =
@@ -17,6 +18,11 @@ type Review = {
 };
 
 const REVIEWS: Review[] = [
+  {
+    author: "Prabin Koirala",
+    rating: 5,
+    text: "Thanks to Modern Edge Artitechs and Engineers, Their expertise, guidance, and support were invaluable throughout the process. Their innovative approach transformed my vision into reality.",
+  },
   {
     author: "Gauri Mandal",
     rating: 5,
@@ -80,11 +86,47 @@ function Stars({ value }: { value: number }) {
 }
 
 export function Testimonials() {
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const advance = (direction: number) => setActive((current) => (current + direction + REVIEWS.length) % REVIEWS.length);
+  const autoplay = !paused && !hovered && !focused && !touching && !reducedMotion && inView && pageVisible;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(preference.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateMotion();
+    updateVisibility();
+    preference.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry?.isIntersecting ?? false), { threshold: 0.2 });
+    if (sliderRef.current) observer.observe(sliderRef.current);
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % REVIEWS.length), 8000);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, active]);
+
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6 items-start">
       {/* Rating summary card */}
       <div className="lg:col-span-5 min-w-0">
-        <div className="rounded-[24px] border border-hairline bg-card p-8 md:p-10 shadow-card">
+        <div className="rounded-[24px] border border-hairline bg-card p-6 md:p-7 shadow-card">
           <div className="flex items-center gap-3">
             <GoogleG className="h-7 w-7" />
             <div className="text-[11px] uppercase tracking-[0.24em] text-ink-muted">
@@ -92,7 +134,7 @@ export function Testimonials() {
             </div>
           </div>
 
-          <div className="mt-8 flex items-end gap-3">
+          <div className="mt-5 flex items-end gap-3">
             <div className="font-serif text-[64px] leading-none tracking-[-0.02em] text-ink">
               5.0
             </div>
@@ -104,11 +146,11 @@ export function Testimonials() {
             </div>
           </div>
 
-          <p className="mt-8 text-[14px] leading-[1.7] text-ink-muted">
+          <p className="mt-5 text-[14px] leading-[1.7] text-ink-muted">
             See what our clients say on Google — in their own words.
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <div className="mt-5 flex flex-col sm:flex-row gap-3">
             <Button asChild className="interactive-press h-auto whitespace-normal rounded-full bg-inverse px-5 py-3 text-[13px] text-inverse-foreground hover:bg-primary hover:text-primary-foreground">
             <a
               href={REVIEWS_URL}
@@ -132,13 +174,42 @@ export function Testimonials() {
       </div>
 
       {/* Reviews column */}
-      <div className="lg:col-span-7 min-w-0">
-          <div className="grid gap-5 sm:grid-cols-2">
-            {REVIEWS.map((r) => (
+      <div
+        ref={sliderRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Client testimonials"
+        className="lg:col-span-7 min-w-0"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY };
+          setTouching(true);
+        }}
+        onTouchEnd={(event) => {
+          const touch = event.changedTouches[0];
+          const start = touchStart.current;
+          if (touch && start) {
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) advance(dx < 0 ? 1 : -1);
+          }
+          touchStart.current = null;
+          setTouching(false);
+        }}
+        onTouchCancel={() => { touchStart.current = null; setTouching(false); }}
+      >
+          <div className="grid" aria-live={autoplay ? "off" : "polite"}>
+            {REVIEWS.map((r, index) => (
               <article
                 key={r.author}
                 aria-label={`Google review by ${r.author}`}
-                className="flex min-w-0 flex-col rounded-[20px] border border-hairline bg-card p-6 shadow-card transition-colors duration-300 motion-reduce:transition-none hover:border-primary/40 md:p-7"
+                aria-hidden={index !== active}
+                inert={index !== active}
+                className={`col-start-1 row-start-1 flex min-w-0 flex-col rounded-[20px] border border-hairline bg-card p-6 shadow-card transition-opacity duration-700 motion-reduce:transition-none md:p-7 ${index === active ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
               >
                 <div className="flex items-center justify-between">
                   <Stars value={r.rating} />
@@ -159,6 +230,16 @@ export function Testimonials() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" aria-label="Previous review" title="Previous review" onClick={() => advance(-1)} className="rounded-full text-ink-muted"><ChevronLeft aria-hidden="true" /></Button>
+              <span className="w-12 text-center text-xs tabular-nums text-ink-muted">{active + 1} / {REVIEWS.length}</span>
+              <Button variant="ghost" size="icon" aria-label="Next review" title="Next review" onClick={() => advance(1)} className="rounded-full text-ink-muted"><ChevronRight aria-hidden="true" /></Button>
+            </div>
+            <Button variant="ghost" size="icon" aria-label={paused || reducedMotion ? "Play reviews" : "Pause reviews"} title={paused || reducedMotion ? "Play reviews" : "Pause reviews"} aria-pressed={paused} onClick={() => { setPaused(!paused && !reducedMotion); if (reducedMotion) setReducedMotion(false); }} className="rounded-full text-ink-muted">
+              {paused || reducedMotion ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+            </Button>
           </div>
       </div>
     </div>

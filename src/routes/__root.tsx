@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { ScrollToTop } from "../components/site/ScrollToTop";
 import { THEME_SCRIPT } from "../components/site/ThemeToggle";
 
 const DESCRIPTION =
@@ -217,6 +218,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <ScrollToTop />
     </QueryClientProvider>
   );
 }

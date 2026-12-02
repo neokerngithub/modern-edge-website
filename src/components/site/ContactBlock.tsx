@@ -63,10 +63,6 @@ export function ContactBlock() {
             <div className="text-ink-muted">Saturday · On Consultation</div>
           </Group>
 
-          <div className="pt-2">
-            <div className="text-[10px] uppercase tracking-[0.26em] text-ink-muted mb-4">Follow</div>
-            <SocialRow />
-          </div>
         </div>
 
         {/* Right — map + CTA */}

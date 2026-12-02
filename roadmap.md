@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Compact testimonial fade slider, screenshot review, Contact social cleanup, and scroll-to-top control.
 - [x] Animate Home/About metrics and valuation 200+, balance opening copy, and remove duplicated homepage metrics.
 - [x] Property Valuation page /services/property-valuation + BFI logos + clickable card
 - [x] Header Services dropdown (desktop + mobile)

@@ -118,17 +118,15 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 motion-reduce:transition-none ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 motion-reduce:transition-none ${
         solid
-          ? "bg-background/90 backdrop-blur-xl border-b border-hairline"
+          ? "bg-background/90 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
-      <div className={`container-x flex items-center justify-between transition-[height] duration-300 ease-out motion-reduce:transition-none ${
-        solid ? "h-16" : "h-20 md:h-[84px]"
-      }`}>
+      <div className="container-x flex h-16 md:h-[72px] items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group" aria-label="Modern Edge — Home">
-          <BrandLogo forceWhite={!solid} className="h-10 w-auto" size={40} />
+          <BrandLogo forceWhite={!solid} className="h-9 w-auto" size={36} />
           <span className="flex flex-col leading-none">
             <span
               className={`font-display text-[15px] tracking-tight transition-colors duration-500 ${
@@ -207,7 +205,7 @@ export function SiteHeader() {
           />
           <Link
             to="/contact"
-            className={`interactive-press group inline-flex items-center gap-3 rounded-full pl-5 pr-1.5 py-1.5 text-[12.5px] font-medium ${
+            className={`interactive-press group inline-flex items-center gap-3 rounded-full pl-4 pr-1 py-1 text-[12.5px] font-medium ${
               solid
                 ? "bg-inverse text-inverse-foreground hover:bg-primary"
                 : "bg-white text-inverse hover:bg-primary hover:text-primary-foreground"

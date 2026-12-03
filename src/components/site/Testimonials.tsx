@@ -29,33 +29,39 @@ const REVIEWS: Review[] = [
     text: "Excellent service from start to finish! They handled my property valuation for a bank home loan, house design, and construction. Their all-in-one service made everything convenient and hassle-free. A professional and reliable team that I highly recommend!",
   },
   {
-    author: "Khalid Hussain",
+    author: "Anish Adhikari",
     rating: 5,
-    translated: true,
-    text: "I am very grateful to have been able to get all kinds of modern facilities related to mapping and construction from Experience Civil Engineer 🙏",
+    text: "Really impressed with the quality of work and professionalism. The construction design was well planned, and the valuation was clear and reliable. Great communication and excellent service from start to finish. Definitely recommended!",
   },
   {
-    author: "Sandeep Pokharel",
+    author: "Binam Ghimire",
     rating: 5,
-    localGuide: true,
-    text: "They're a top choice for anyone looking for modern, environmentally conscious architecture and engineering.",
+    text: "Professional service and accurate valuation. Happy with the experience.",
   },
   {
-    author: "Saurav Koirala",
+    author: "Sana Farha",
     rating: 5,
-    localGuide: true,
-    text: "Brilliant young minds very insightful and talented.",
+    text: "Professional Engineers and Builders. Happy with municipal drawing works and supervision",
   },
   {
-    author: "Paras Lawati",
+    author: "Sabir",
     rating: 5,
-    text: "If you are searching for the best. You are in the perfect place. These guys won't make you feel regret.",
+    text: "They did a fantastic job of designing and construction for my project.. definitely the best one i can recommend.",
   },
   {
-    author: "rabin shrestha",
+    author: "Abhishek mandal",
     rating: 5,
-    localGuide: true,
-    text: "energetic young engineers & architects trying to do some good work in the engineering field.",
+    text: "Highly recommended for Building Drawing and Construction.",
+  },
+  {
+    author: "Sisam Niroula",
+    rating: 5,
+    text: "These guys are true professionals. From the initial meeting and drawings crews were amazing. I’d 100% recommend using them for any project!",
+  },
+  {
+    author: "Sahil Raj Thakuri",
+    rating: 5,
+    text: "I needed as build drawing of my house modern edge architect & engineering provide timely and professional service.",
   },
 ];
 

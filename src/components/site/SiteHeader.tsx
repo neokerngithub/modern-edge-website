@@ -118,13 +118,15 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 motion-reduce:transition-none ${
         solid
           ? "bg-background/90 backdrop-blur-xl border-b border-hairline"
           : "bg-transparent"
       }`}
     >
-      <div className="container-x flex h-20 md:h-24 items-center justify-between">
+      <div className={`container-x flex items-center justify-between transition-[height] duration-300 ease-out motion-reduce:transition-none ${
+        solid ? "h-16" : "h-20 md:h-[84px]"
+      }`}>
         <Link to="/" className="flex items-center gap-3 group" aria-label="Modern Edge — Home">
           <BrandLogo forceWhite={!solid} className="h-10 w-auto" size={40} />
           <span className="flex flex-col leading-none">

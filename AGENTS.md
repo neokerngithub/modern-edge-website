@@ -14,3 +14,4 @@
 - Keep selected Google review quotations in the shared Testimonials component, preserve source wording and translation attribution, and use the enclosing Section reveal rather than adding nested animations; curated screenshots are not a live or independently verified feed.
 - Keep testimonial autoplay, synchronized progress, directional transitions, pause controls and touch gestures inside Testimonials; overlapping grid slides reserve the longest review's height to prevent page jumps.
 - Mount the shared back-to-top control once in the root layout and calculate visibility from scrollable page length; this keeps the one-third threshold consistent across routes and screen sizes.
+- Keep adaptive header height tied to SiteHeader's existing solid state and match PageHeader clearance to the compact height; fixed positioning avoids scroll-induced content shifts.

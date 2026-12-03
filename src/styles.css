@@ -371,3 +371,28 @@
   animation-duration: 280ms;
   animation-timing-function: ease-out;
 }
+
+/* Shared testimonial carousel: grid overlap preserves the longest quotation's height. */
+.testimonial-slide[data-slide="hidden"],
+.testimonial-slide[data-slide="previous"] { opacity: 0; }
+.testimonial-slide[data-slide="active"] { opacity: 1; }
+.testimonial-slide[data-animate="true"][data-direction="forward"] { --slide-offset: 100%; }
+.testimonial-slide[data-animate="true"][data-direction="backward"] { --slide-offset: -100%; }
+.testimonial-slide[data-animate="true"][data-slide="active"] {
+  animation: testimonial-enter 650ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.testimonial-slide[data-animate="true"][data-slide="previous"] {
+  animation: testimonial-exit 650ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes testimonial-enter {
+  from { opacity: 1; transform: translateX(var(--slide-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes testimonial-exit {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(calc(-1 * var(--slide-offset))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-slide[data-slide="active"] { animation: none; transform: none; }
+  .testimonial-slide[data-slide="previous"] { animation: none; opacity: 0; }
+}

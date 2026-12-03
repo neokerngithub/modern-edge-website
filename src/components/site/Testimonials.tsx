@@ -86,7 +86,8 @@ function Stars({ value }: { value: number }) {
 }
 
 export function Testimonials() {
-  const [active, setActive] = useState(0);
+  const [slide, setSlide] = useState({ active: 0, previous: -1, direction: 1, cycle: 0 });
+  const { active, previous, direction, cycle } = slide;
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -95,8 +96,14 @@ export function Testimonials() {
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const advance = (direction: number) => setActive((current) => (current + direction + REVIEWS.length) % REVIEWS.length);
+  const advance = (direction: number) => setSlide((current) => ({
+    active: (current.active + direction + REVIEWS.length) % REVIEWS.length,
+    previous: current.active,
+    direction,
+    cycle: current.cycle + 1,
+  }));
   const autoplay = !paused && !hovered && !focused && !touching && !reducedMotion && inView && pageVisible;
 
   useEffect(() => {
@@ -118,9 +125,13 @@ export function Testimonials() {
 
   useEffect(() => {
     if (!autoplay) return;
-    const timer = window.setTimeout(() => setActive((current) => (current + 1) % REVIEWS.length), 8000);
-    return () => window.clearTimeout(timer);
-  }, [autoplay, active]);
+    const progress = progressRef.current?.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 5000, easing: "linear", fill: "forwards" },
+    );
+    const timer = window.setTimeout(() => advance(1), 5000);
+    return () => { window.clearTimeout(timer); progress?.cancel(); };
+  }, [autoplay, cycle]);
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6 items-start">
@@ -202,14 +213,17 @@ export function Testimonials() {
         }}
         onTouchCancel={() => { touchStart.current = null; setTouching(false); }}
       >
-          <div className="grid" aria-live={autoplay ? "off" : "polite"}>
+          <div className="grid overflow-hidden rounded-[20px]" aria-live={autoplay ? "off" : "polite"}>
             {REVIEWS.map((r, index) => (
               <article
-                key={r.author}
+                key={`${r.author}-${cycle}`}
                 aria-label={`Google review by ${r.author}`}
                 aria-hidden={index !== active}
                 inert={index !== active}
-                className={`col-start-1 row-start-1 flex min-w-0 flex-col rounded-[20px] border border-hairline bg-card p-6 shadow-card transition-opacity duration-700 motion-reduce:transition-none md:p-7 ${index === active ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
+                data-slide={index === active ? "active" : index === previous ? "previous" : "hidden"}
+                data-direction={direction === 1 ? "forward" : "backward"}
+                data-animate={cycle > 0 && !reducedMotion}
+                className={`testimonial-slide col-start-1 row-start-1 flex min-w-0 flex-col rounded-[20px] border border-hairline bg-card p-6 shadow-card md:p-7 ${index === active ? "z-10" : "pointer-events-none"}`}
               >
                 <div className="flex items-center justify-between">
                   <Stars value={r.rating} />
@@ -230,6 +244,9 @@ export function Testimonials() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className="mt-4 h-0.5 overflow-hidden bg-hairline" aria-hidden="true">
+            <div ref={progressRef} className="h-full origin-left scale-x-0 bg-primary" />
           </div>
           <div className="mt-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-1">

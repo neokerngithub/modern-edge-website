@@ -15,6 +15,8 @@ export const Route = createFileRoute("/process")({
       { name: "description", content: PROCESS_DESC },
       { property: "og:title", content: PROCESS_TITLE },
       { property: "og:description", content: PROCESS_DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://modernedge.com.np/process" },
       { name: "twitter:title", content: PROCESS_TITLE },
       { name: "twitter:description", content: PROCESS_DESC },

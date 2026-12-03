@@ -12,5 +12,5 @@
 - Keep process-chain layout and connector interactions inside the shared ProcessTimelines component so Home and Process stay consistent without affecting other sections.
 - Use shared CountUp for animated metrics; retain final values for SSR/accessibility, reserve numeral space, trigger once on visibility, and honor reduced motion to prevent jitter and distracting repetition.
 - Keep selected Google review quotations in the shared Testimonials component, preserve source wording and translation attribution, and use the enclosing Section reveal rather than adding nested animations; curated screenshots are not a live or independently verified feed.
-- Keep testimonial autoplay, pause controls and touch gestures inside Testimonials; overlapping grid slides reserve the longest review's height to prevent page jumps.
+- Keep testimonial autoplay, synchronized progress, directional transitions, pause controls and touch gestures inside Testimonials; overlapping grid slides reserve the longest review's height to prevent page jumps.
 - Mount the shared back-to-top control once in the root layout and calculate visibility from scrollable page length; this keeps the one-third threshold consistent across routes and screen sizes.

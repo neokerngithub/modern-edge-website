@@ -16,6 +16,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: CONTACT_DESC },
       { property: "og:title", content: CONTACT_TITLE },
       { property: "og:description", content: CONTACT_DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://modernedge.com.np/contact" },
       { name: "twitter:title", content: CONTACT_TITLE },
       { name: "twitter:description", content: CONTACT_DESC },

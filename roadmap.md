@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Streamline homepage: remove sectors strip, repeated establishment markers, phone CTA, Why Choose Us icons, and homepage Vision/Mission blocks.
 - [x] Pair the footer with the floating header using a faint brand-blue base line at its bottom edge.
 - [x] Distinguish the header from page content with a soft ambient elevation shadow while solid; no divider line.
 - [x] Replace adaptive shrinking with a uniform compact, borderless header; preserve navigation, themes, and page clearance.
@@ -10,4 +11,4 @@
 - [x] Header Services dropdown (desktop + mobile)
 - [x] Hero: button arrow consistency, remove SCROLL
 - [x] Founders: smaller photos, zig-zag
-- [ ] Footer visitor counter — blocked: needs Lovable Cloud approval
+- [x] Footer visitor counter — skipped at the user's request; no Cloud dependency added.

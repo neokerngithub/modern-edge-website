@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import hero from "@/assets/hero-architecture.jpg";
 import { CountUp } from "./CountUp";
 
@@ -7,7 +7,6 @@ const INDEX = [
   { k: "08", v: "Core services" },
   { k: "02", v: "Offices in Nepal" },
   { k: "19+", v: "Years of combined professional experience" },
-  { k: "2024", v: "Modern Edge established" },
 ];
 
 export function Hero() {
@@ -30,13 +29,6 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_10%,oklch(0.45_0.19_262/0.28),transparent_55%)]"
       />
-
-      {/* subtle top-right location index */}
-      <div className="pointer-events-none absolute top-24 right-6 md:right-10 hidden md:flex items-center gap-3 text-white/55 text-[10px] uppercase tracking-[0.32em] z-10">
-        <span>Est. 2024</span>
-        <span aria-hidden className="h-px w-6 bg-white/30" />
-        <span>Duhabi · Biratnagar</span>
-      </div>
 
       <div className="relative z-10 container-x flex min-h-[100svh] flex-col justify-end pb-16 md:pb-24 pt-40">
         <div className="max-w-5xl animate-rise">
@@ -83,23 +75,15 @@ export function Hero() {
             >
               Explore Services
             </Link>
-            <a
-              href="tel:+9779852059599"
-              className="nav-link hidden sm:inline-flex items-center gap-2 px-3 py-3 text-[13px] text-white/70 hover:text-white"
-              aria-label="Call Modern Edge"
-            >
-              <Phone size={14} aria-hidden />
-              +977 98520 59599
-            </a>
           </div>
         </div>
 
         {/* Editorial index row */}
-        <div className="mt-20 md:mt-24 border-t border-white/12 pt-8 grid grid-cols-2 md:grid-cols-4">
+        <div className="mt-20 md:mt-24 border-t border-white/12 pt-8 grid grid-cols-2 sm:grid-cols-3">
           {INDEX.map((s, i) => (
             <div
               key={s.v}
-              className={`px-0 md:px-6 py-3 md:py-0 ${
+              className={`px-0 md:px-6 py-3 md:py-0 ${i === 2 ? "col-span-2 sm:col-span-1" : ""} ${
                 i > 0 ? "md:border-l border-white/12" : ""
               }`}
             >

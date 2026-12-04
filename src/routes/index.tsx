@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/site/Hero";
 import { Section } from "@/components/site/Section";
-import { TrustStrip } from "@/components/site/TrustStrip";
 
 import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
@@ -39,7 +38,6 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
 
       {/* About preview */}
       <Section
@@ -100,24 +98,6 @@ function HomePage() {
             <p className="mt-6 max-w-prose text-[15px] leading-[1.75] text-ink-muted">
               Modern Edge was established in 2024 by two experienced technical professionals with nearly two decades of combined experience, driven by technical rigour, integrity, and a commitment to high-quality engineering delivery.
             </p>
-
-            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-hairline pt-7">
-              <div>
-                <div className="eyebrow">Vision</div>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-ink-muted">
-                  To become Nepal's leading multidisciplinary engineering firm —
-                  delivering innovative and sustainable solutions that shape
-                  modern living.
-                </p>
-              </div>
-              <div>
-                <div className="eyebrow">Mission</div>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-ink-muted">
-                  End-to-end design, engineering and valuation delivered through
-                  collaboration and technical excellence.
-                </p>
-              </div>
-            </div>
 
             <Link to="/about" className="link-underline mt-9">
               Read the full story <ArrowRight size={14} aria-hidden />

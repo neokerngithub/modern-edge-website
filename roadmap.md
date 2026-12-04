@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Distinguish the header from page content with a soft ambient elevation shadow while solid; no divider line.
 - [x] Replace adaptive shrinking with a uniform compact, borderless header; preserve navigation, themes, and page clearance.
 - [x] Testimonials: replace generic one-liners with the seven service-specific Google reviews, keeping Gauri Mandal and Prabin Koirala.
 - [x] Change testimonials to automatic horizontal slides with a five-second progress line; preserve pause, swipe and reduced-motion behavior.

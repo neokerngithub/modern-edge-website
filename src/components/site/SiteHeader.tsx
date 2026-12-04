@@ -118,9 +118,9 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 motion-reduce:transition-none ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 motion-reduce:transition-none ${
         solid
-          ? "bg-background/90 backdrop-blur-xl"
+          ? "bg-background/90 backdrop-blur-xl shadow-header"
           : "bg-transparent"
       }`}
     >

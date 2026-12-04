@@ -15,3 +15,4 @@
 - Keep testimonial autoplay, synchronized progress, directional transitions, pause controls and touch gestures inside Testimonials; overlapping grid slides reserve the longest review's height to prevent page jumps.
 - Mount the shared back-to-top control once in the root layout and calculate visibility from scrollable page length; this keeps the one-third threshold consistent across routes and screen sizes.
 - Keep header dimensions independent of SiteHeader's solid state and match PageHeader clearance to the fixed height; scrolling changes appearance without resizing navigation or shifting content.
+- Separate the fixed header from page content with a soft ambient elevation shadow while it is solid, never a border or divider line; keep the shadow value theme-aware so dark mode gets a heavier lift.

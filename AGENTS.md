@@ -16,3 +16,4 @@
 - Mount the shared back-to-top control once in the root layout and calculate visibility from scrollable page length; this keeps the one-third threshold consistent across routes and screen sizes.
 - Keep header dimensions independent of SiteHeader's solid state and match PageHeader clearance to the fixed height; scrolling changes appearance without resizing navigation or shifting content.
 - Separate the fixed header from page content with a soft ambient elevation shadow while it is solid, never a border or divider line; keep the shadow value theme-aware so dark mode gets a heavier lift.
+- Pair the footer with that floating header using one faint brand-blue base line at the footer's bottom edge; keep the accent a theme token value so the two frames stay deliberately matched without adding dividers elsewhere.

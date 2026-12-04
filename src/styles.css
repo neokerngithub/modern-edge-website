@@ -55,6 +55,16 @@
   --header-elevation: 0 12px 32px -18px oklch(0.20 0.10 260 / 0.30),
     0 2px 6px -2px oklch(0.20 0.10 260 / 0.10);
 
+  /* Faint brand-blue base line so the footer reads as the pairing frame to the header. */
+  --footer-accent: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--primary) 55%, transparent) 22%,
+    color-mix(in oklch, var(--primary) 90%, transparent) 50%,
+    color-mix(in oklch, var(--primary) 55%, transparent) 78%,
+    transparent
+  );
+
   /* Brand: Primary #004AAD, background #FFFFFF, ink #000000 */
   --background: oklch(1 0 0);
   --foreground: oklch(0.12 0 0);
@@ -292,6 +302,12 @@
 }
 @utility animate-line {
   animation: shimmer-line 1200ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Faint brand-blue base line at the footer's bottom edge. */
+.footer-accent {
+  height: 2px;
+  background: var(--footer-accent);
 }
 
 /* ---------- Motion & polish ---------- */

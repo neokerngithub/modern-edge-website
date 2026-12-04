@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Pair the footer with the floating header using a faint brand-blue base line at its bottom edge.
 - [x] Distinguish the header from page content with a soft ambient elevation shadow while solid; no divider line.
 - [x] Replace adaptive shrinking with a uniform compact, borderless header; preserve navigation, themes, and page clearance.
 - [x] Testimonials: replace generic one-liners with the seven service-specific Google reviews, keeping Gauri Mandal and Prabin Koirala.

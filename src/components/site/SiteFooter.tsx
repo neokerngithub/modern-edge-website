@@ -207,6 +207,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      <div className="footer-accent" aria-hidden />
     </footer>
   );
 }

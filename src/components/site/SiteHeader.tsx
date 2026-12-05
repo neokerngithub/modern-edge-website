@@ -1,3 +1,4 @@
+import { ConsultationButton } from "@/components/site/Consultation";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -203,23 +204,22 @@ export function SiteHeader() {
               solid ? "bg-hairline" : "bg-white/20"
             }`}
           />
-          <Link
-            to="/contact"
+          <ConsultationButton
             className={`interactive-press group inline-flex items-center gap-3 rounded-full pl-4 pr-1 py-1 text-[12.5px] font-medium ${
               solid
                 ? "bg-inverse text-inverse-foreground hover:bg-primary"
-                : "bg-white text-inverse hover:bg-primary hover:text-primary-foreground"
+                : "bg-inverse-foreground text-inverse hover:bg-primary hover:text-primary-foreground"
             }`}
           >
             Request Consultation
             <span
               className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-500 ${
-                solid ? "bg-white text-inverse group-hover:bg-white group-hover:text-primary" : "bg-inverse text-inverse-foreground group-hover:bg-background group-hover:text-primary"
+                solid ? "bg-inverse-foreground text-inverse group-hover:bg-inverse-foreground group-hover:text-primary" : "bg-inverse text-inverse-foreground group-hover:bg-background group-hover:text-primary"
               }`}
             >
               <ArrowUpRight size={14} aria-hidden />
             </span>
-          </Link>
+          </ConsultationButton>
         </div>
 
         <div ref={toggleRef} className="lg:hidden flex items-center gap-2">
@@ -305,13 +305,12 @@ export function SiteHeader() {
                   </Link>
                 )
               )}
-              <Link
-                to="/contact"
+              <ConsultationButton
                 onClick={() => setOpen(false)}
                 className="interactive-press mt-3 mx-2 mb-1 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
               >
                 Request Consultation
-              </Link>
+              </ConsultationButton>
             </nav>
           </div>
         </div>

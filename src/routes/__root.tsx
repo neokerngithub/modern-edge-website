@@ -1,3 +1,4 @@
+import { ConsultationProvider } from "@/components/site/Consultation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -213,12 +214,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <main className="min-h-screen">
-        <Outlet />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <ConsultationProvider>
+        <SiteHeader />
+        <main className="min-h-screen">
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <ScrollToTop />
+      </ConsultationProvider>
     </QueryClientProvider>
   );
 }

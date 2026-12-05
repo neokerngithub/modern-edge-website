@@ -1,5 +1,6 @@
+import { ConsultationButton } from "@/components/site/Consultation";
 import { ArrowUpRight } from "lucide-react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/site/Section";
 import { Founders } from "@/components/site/Founders";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
@@ -157,15 +158,14 @@ function AboutPage() {
             </span>
           </h2>
           <div className="mt-10">
-            <Link
-              to="/contact"
-              className="interactive-press inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
+            <ConsultationButton
+              className="interactive-press inline-flex items-center gap-3 rounded-full bg-inverse-foreground pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
             >
               Request Consultation
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-inverse text-inverse-foreground">
                 <ArrowUpRight size={15} aria-hidden />
               </span>
-            </Link>
+            </ConsultationButton>
           </div>
         </div>
       </Section>

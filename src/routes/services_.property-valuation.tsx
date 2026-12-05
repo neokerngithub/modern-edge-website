@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { ConsultationButton } from "@/components/site/Consultation";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, BadgeCheck, Landmark, Building, HandCoins } from "lucide-react";
 import { Section } from "@/components/site/Section";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -107,15 +108,14 @@ function PropertyValuationPage() {
             <p className="mt-4 text-lg md:text-xl text-white/85 max-w-md">
               Successful Property Valuations Completed Since 2024
             </p>
-            <Link
-              to="/contact"
-              className="interactive-press group mt-10 inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
+            <ConsultationButton service="Property Valuation"
+              className="interactive-press group mt-10 inline-flex items-center gap-3 rounded-full bg-inverse-foreground pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
             >
               Request Valuation Service
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-inverse text-inverse-foreground transition-colors duration-500 group-hover:bg-white group-hover:text-primary">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-inverse text-inverse-foreground transition-colors duration-500 group-hover:bg-inverse-foreground group-hover:text-primary">
                 <ArrowUpRight size={15} aria-hidden />
               </span>
-            </Link>
+            </ConsultationButton>
           </div>
           <div className="rounded-[20px] border border-hairline bg-card p-10 md:p-12">
             <div className="text-[11px] uppercase tracking-[0.24em] text-ink-muted">
@@ -191,15 +191,14 @@ function PropertyValuationPage() {
           ))}
         </div>
         <div className="mt-12 flex justify-center">
-          <Link
-            to="/contact"
+          <ConsultationButton service="Property Valuation"
             className="interactive-press inline-flex items-center gap-3 rounded-full bg-primary pl-6 pr-2 py-2 text-[13px] font-medium text-primary-foreground hover:bg-primary/90"
           >
             Request Valuation Service
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground text-primary">
               <ArrowUpRight size={15} aria-hidden />
             </span>
-          </Link>
+          </ConsultationButton>
         </div>
       </Section>
     </>

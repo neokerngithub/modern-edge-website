@@ -99,6 +99,23 @@ function HomePage() {
               Modern Edge was established in 2024 by two experienced technical professionals with nearly two decades of combined experience, driven by technical rigour, integrity, and a commitment to high-quality engineering delivery.
             </p>
 
+            <div className="mt-8 border-t border-hairline">
+              <div className="flex gap-4 border-b border-hairline py-5">
+                <span className="pt-0.5 text-xs text-primary" aria-hidden>01</span>
+                <div className="min-w-0">
+                  <h3 className="font-sans text-sm font-semibold tracking-normal">Direct Partner Accountability</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">Our directors lead technical decisions across design, engineering and valuation, keeping responsibility clear throughout your engagement.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 border-b border-hairline py-5">
+                <span className="pt-0.5 text-xs text-primary" aria-hidden>02</span>
+                <div className="min-w-0">
+                  <h3 className="font-sans text-sm font-semibold tracking-normal">Disciplined Documentation</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">Drawings, reports and project records are prepared with care for applicable requirements, supporting informed decisions and coordinated delivery.</p>
+                </div>
+              </div>
+            </div>
+
             <Link to="/about" className="link-underline mt-9">
               Read the full story <ArrowRight size={14} aria-hidden />
             </Link>

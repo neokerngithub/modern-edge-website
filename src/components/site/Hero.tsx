@@ -1,3 +1,4 @@
+import { ConsultationButton } from "@/components/site/Consultation";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import hero from "@/assets/hero-architecture.jpg";
@@ -60,15 +61,14 @@ export function Hero() {
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-3">
-            <Link
-              to="/contact"
-              className="interactive-press group inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
+            <ConsultationButton
+              className="interactive-press group inline-flex items-center gap-3 rounded-full bg-inverse-foreground pl-6 pr-2 py-2 text-[13px] font-medium text-inverse hover:bg-primary hover:text-primary-foreground"
             >
               Request Consultation
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-inverse text-inverse-foreground transition-colors duration-500 group-hover:bg-white group-hover:text-primary">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-inverse text-inverse-foreground transition-colors duration-500 group-hover:bg-inverse-foreground group-hover:text-primary">
                 <ArrowUpRight size={15} aria-hidden />
               </span>
-            </Link>
+            </ConsultationButton>
             <Link
               to="/services"
               className="interactive-press inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-[13px] font-medium text-white/90 hover:bg-white/10 hover:border-white/50"

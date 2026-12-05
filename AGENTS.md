@@ -18,5 +18,6 @@
 - Separate the fixed header from page content with a soft ambient elevation shadow while it is solid, never a border or divider line; keep the shadow value theme-aware so dark mode gets a heavier lift.
 - Pair the footer with that floating header using one faint brand-blue base line at the footer's bottom edge; keep the accent a theme token value so the two frames stay deliberately matched without adding dividers elsewhere.
 - Keep Why Choose Us as a shared, numbered typography-led grid so Home and About retain consistent presentation without decorative icons.
-- Mount one ConsultationProvider in the root layout and use shared ConsultationButton triggers; a Radix modal preserves focus, scroll locking and consistent desktop/mobile intake without altering navigation.
+- Mount one ConsultationProvider in the root layout and use shared ConsultationButton triggers; desktop mouse users go to Contact, while mobile and touch tablets use the Radix bottom sheet to avoid desktop WhatsApp friction.
+- Represent the consultation sheet with a same-page TanStack history state and dismiss it with history Back; this preserves router indices, page scroll and Android/browser back behavior without trapping ordinary navigation.
 - Keep WhatsApp inquiry encoding and validation in the browser-safe consultation helper; the handoff opens a draft, never claims delivery or stores personal information.

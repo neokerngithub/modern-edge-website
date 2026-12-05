@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Send desktop consultation requests to Contact while keeping the mobile/tablet bottom sheet.
+- [ ] Make browser/Android Back dismiss the consultation sheet without leaving the current page.
+- [ ] Add Samir's direct-call number below Kiran's and verify all three changes.
 - [x] Add the three-field consultation drawer and mobile bottom sheet with WhatsApp handoff across consultation and valuation buttons.
 - [x] Balance the homepage About preview with two editorial Firm Commitments.
 - [x] Verify consultation validation, service defaults, closing, mobile layout, themes, and existing navigation.

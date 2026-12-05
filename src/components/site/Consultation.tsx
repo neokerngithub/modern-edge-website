@@ -1,8 +1,15 @@
 import { createContext, useContext, useRef, useState, type ReactNode, type FormEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { useLocation, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { CONSULTATION_SERVICES, createConsultationUrl } from "@/lib/consultation";
+import { CONSULTATION_CONTACTS, CONSULTATION_SERVICES, createConsultationUrl, shouldUseConsultationSheet } from "@/lib/consultation";
+
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    consultationOpen?: boolean;
+  }
+}
 
 const ConsultationContext = createContext<(service?: string) => void>(() => {});
 
@@ -15,7 +22,8 @@ export function ConsultationButton({ service, onClick, ...props }: ButtonProps &
 }
 
 export function ConsultationProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setOpen] = useState(false);
+  const router = useRouter();
+  const isOpen = useLocation({ select: (location) => location.state.consultationOpen === true });
   const [service, setService] = useState("");
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
@@ -25,11 +33,25 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   const content = useRef<HTMLDivElement | null>(null);
 
   function open(selectedService = "") {
+    if (!shouldUseConsultationSheet(window.innerWidth, window.matchMedia("(pointer: coarse)").matches)) {
+      void router.navigate({ to: "/contact" });
+      return;
+    }
+    if (isOpen) return;
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setService(selectedService);
     setError("");
     setHandoffUrl(null);
-    setOpen(true);
+    // A same-page history entry lets Android/browser Back dismiss only the sheet.
+    void router.navigate({
+      href: router.history.location.href,
+      state: (previous) => ({ ...previous, consultationOpen: true }),
+      resetScroll: false,
+    });
+  }
+
+  function close() {
+    if (router.history.location.state.consultationOpen) router.history.back();
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -49,21 +71,19 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   return (
     <ConsultationContext.Provider value={open}>
       {children}
-      <Dialog.Root open={isOpen} onOpenChange={setOpen}>
+      <Dialog.Root open={isOpen} onOpenChange={(nextOpen) => { if (!nextOpen) close(); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="consultation-overlay fixed inset-0 z-[60] bg-inverse/45 backdrop-blur-sm" />
-          <Dialog.Content ref={content} className="consultation-panel fixed inset-x-0 bottom-0 z-[61] flex max-h-[100dvh] flex-col rounded-t-2xl bg-background text-ink shadow-elevated md:inset-y-0 md:left-auto md:right-0 md:h-dvh md:w-[480px] md:max-w-full md:rounded-none"
+          <Dialog.Content ref={content} className="consultation-panel fixed inset-x-0 bottom-0 z-[61] mx-auto flex w-full max-w-[600px] max-h-[100dvh] flex-col rounded-t-2xl bg-background text-ink shadow-elevated"
             onOpenAutoFocus={(event) => {
-              if (window.matchMedia("(max-width: 767px)").matches) {
-                event.preventDefault();
-                content.current?.focus();
-              }
+              event.preventDefault();
+              content.current?.focus();
             }}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               opener.current?.focus();
             }}>
-            <div aria-hidden className="mx-auto mt-3 h-1 w-9 shrink-0 rounded-full bg-hairline md:hidden" />
+            <div aria-hidden className="mx-auto mt-3 h-1 w-9 shrink-0 rounded-full bg-hairline" />
             <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-5 md:px-9 md:pt-10">
               <div>
                 <div className="eyebrow">Modern Edge</div>
@@ -100,7 +120,9 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
               </form>
               <div className="mt-6 border-t border-hairline pt-5 text-sm">
                 <p className="text-ink-muted">Prefer a direct call?</p>
-                <a href="tel:+9779852059599" className="mt-2 inline-flex min-h-10 items-center gap-2 text-ink hover:text-primary"><Phone size={14} aria-hidden />Kiran · +977 98520 59599</a>
+                <div className="mt-2 flex flex-col items-start">
+                  {CONSULTATION_CONTACTS.map((contact) => <a key={contact.phone} href={`tel:${contact.phone}`} className="inline-flex min-h-10 items-center gap-2 text-ink hover:text-primary"><Phone size={14} aria-hidden />{contact.name} · {contact.display}</a>)}
+                </div>
               </div>
             </div>
           </Dialog.Content>

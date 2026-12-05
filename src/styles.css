@@ -410,16 +410,6 @@
 .consultation-panel[data-state="closed"] { animation: consultation-exit 220ms ease-in; }
 .consultation-scroll { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 .consultation-overlay[data-state="open"] { animation: img-in 250ms ease-out; }
-@media (min-width: 768px) {
-  @keyframes consultation-enter {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
-  }
-  @keyframes consultation-exit {
-    from { transform: translateX(0); }
-    to { transform: translateX(100%); }
-  }
-}
 
 .testimonial-slide[data-slide="hidden"],
 .testimonial-slide[data-slide="previous"] { opacity: 0; }

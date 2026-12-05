@@ -1,3 +1,12 @@
+export function shouldUseConsultationSheet(viewportWidth: number, coarsePointer: boolean) {
+  return viewportWidth < 1024 || coarsePointer;
+}
+
+export const CONSULTATION_CONTACTS = [
+  { name: "Kiran", phone: "+9779852059599", display: "+977 98520 59599" },
+  { name: "Samir", phone: "+9779767784543", display: "+977 97677 84543" },
+] as const;
+
 export const CONSULTATION_SERVICES = [
   "Construction Services",
   "Property Valuation",

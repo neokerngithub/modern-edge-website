@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { CONSULTATION_CONTACTS, CONSULTATION_SERVICES, createConsultationUrl, shouldUseConsultationSheet } from "@/lib/consultation";
 
 declare module "@tanstack/react-router" {
@@ -27,6 +28,7 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   const [service, setService] = useState("");
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
+  const [details, setDetails] = useState("");
   const [handoffUrl, setHandoffUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
   const opener = useRef<HTMLElement | null>(null);
@@ -56,9 +58,11 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const url = createConsultationUrl(name, service, location);
+    const url = createConsultationUrl(name, service, location, details);
     if (!url) {
-      setError("Please enter your name, select a service and enter your project location.");
+      setError(service === "Other" && !details.trim()
+        ? "Please specify what you would like to discuss."
+        : "Please enter your name, select a service and enter your project location.");
       return;
     }
     setError("");
@@ -102,11 +106,17 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
                 </div>
                 <div>
                   <label htmlFor="consultation-service" className="text-sm font-medium">Service needed</label>
-                  <select id="consultation-service" name="service" required value={service} onChange={(event) => { setService(event.target.value); setHandoffUrl(null); }} className={fieldClass}>
+                  <select id="consultation-service" name="service" required value={service} onChange={(event) => { setService(event.target.value); setError(""); setHandoffUrl(null); }} className={fieldClass}>
                     <option value="" disabled>Select a service</option>
                     {CONSULTATION_SERVICES.map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
                 </div>
+                {service === "Other" && (
+                  <div className="animate-in fade-in slide-in-from-top-1 duration-200 motion-reduce:animate-none">
+                    <label htmlFor="consultation-details" className="text-sm font-medium">Specify your inquiry</label>
+                    <Textarea id="consultation-details" name="details" required maxLength={500} rows={3} placeholder="What would you like help with?" value={details} onChange={(event) => { setDetails(event.target.value); setError(""); setHandoffUrl(null); }} className="mt-2 min-h-24 resize-y border-hairline bg-surface text-base text-ink shadow-none focus-visible:ring-primary md:text-base" />
+                  </div>
+                )}
                 <div>
                   <label htmlFor="consultation-location" className="text-sm font-medium">Project location</label>
                   <input id="consultation-location" name="location" required maxLength={150} placeholder="City or municipality" autoComplete="address-level2" value={location} onChange={(event) => { setLocation(event.target.value); setHandoffUrl(null); }} className={fieldClass} />

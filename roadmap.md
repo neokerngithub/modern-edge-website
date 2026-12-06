@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Add a conditional inquiry detail field for Other and verify WhatsApp draft validation.
+- [ ] Balance signature service cards, center incomplete process rows, align leadership cards and simplify footer service links.
+- [ ] Audit all pages on mobile and desktop and verify existing consultation navigation.
 - [x] Send desktop consultation requests to Contact while keeping the mobile/tablet bottom sheet.
 - [x] Make browser/Android Back dismiss the consultation sheet without leaving the current page.
 - [x] Add Samir's direct-call number below Kiran's and verify all three changes.

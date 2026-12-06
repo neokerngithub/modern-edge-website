@@ -75,7 +75,7 @@ export function ServicesGrid() {
                     : "bg-[radial-gradient(circle_at_12%_100%,oklch(0.45_0.19_262/0.5),transparent_55%)]"
                 }`}
               />
-              <div className="relative flex flex-col p-10 md:p-12 min-h-[400px] md:min-h-[440px]">
+              <div className="relative flex h-full flex-col p-7 sm:p-10 lg:p-12 min-h-[400px] md:min-h-[440px]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="font-display text-[11px] text-white/70 tabular-nums tracking-[0.22em] uppercase">
@@ -88,18 +88,16 @@ export function ServicesGrid() {
                   </div>
                 </div>
 
-                <h3 className="mt-auto pt-16 font-display font-light text-4xl md:text-[44px] leading-[1.02] tracking-[-0.025em] text-white">
+                <h3 className="mt-12 font-display font-light text-3xl lg:text-[44px] leading-[1.1] tracking-normal text-inverse-foreground">
                   {s.title}
                 </h3>
-                <p className="mt-5 max-w-md text-[14.5px] leading-[1.7] text-white/70">
+                <p className="mt-5 flex-1 max-w-md text-[14.5px] leading-[1.7] text-inverse-foreground/70">
                   {s.description}
                 </p>
-                {i === 1 && (
-                  <span className="mt-6 inline-flex items-center gap-1.5 self-start rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white/90">
-                    Empaneled with 8 BFIs · View details
-                    <ArrowUpRight size={13} aria-hidden />
-                  </span>
-                )}
+                <span className="mt-6 inline-flex min-h-8 items-center gap-1.5 self-start rounded-full border border-inverse-foreground/25 px-3.5 py-1.5 text-[11px] uppercase tracking-normal text-inverse-foreground/90">
+                  {i === 1 ? "Empaneled with 8 BFIs · View details" : "View construction details"}
+                  <ArrowUpRight size={13} className="shrink-0" aria-hidden />
+                </span>
               </div>
               {i === 0 && (
                 <Link

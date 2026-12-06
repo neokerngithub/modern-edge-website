@@ -19,16 +19,18 @@ export const CONSULTATION_SERVICES = [
   "Other",
 ] as const;
 
-export function createConsultationUrl(name: string, service: string, location: string) {
+export function createConsultationUrl(name: string, service: string, location: string, details = "") {
   if (!name.trim() || !location.trim() || !CONSULTATION_SERVICES.some((item) => item === service)) {
     return null;
   }
+  if (service === "Other" && !details.trim()) return null;
+  const serviceDescription = service === "Other" ? `Other — ${details.trim()}` : service;
   const message = [
     "Hello Modern Edge Architects & Engineers Pvt. Ltd.,",
     "",
     "I would like to request a consultation:",
     `• Name: ${name.trim()}`,
-    `• Service: ${service}`,
+    `• Service: ${serviceDescription}`,
     `• Location: ${location.trim()}`,
     "",
     "Looking forward to discussing the project.",

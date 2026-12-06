@@ -13,8 +13,9 @@ const SERVICES = [
   "EIA / IEE",
 ];
 
-const FOOTER_LINKS: Record<string, "/services/construction" | "/services/interior-exterior-landscape"> = {
+const FOOTER_LINKS: Partial<Record<string, "/services/construction" | "/services/property-valuation" | "/services/interior-exterior-landscape">> = {
   "Construction Services": "/services/construction",
+  "Property Valuation": "/services/property-valuation",
   "Interior, Exterior & Landscape Design": "/services/interior-exterior-landscape",
 };
 
@@ -97,30 +98,22 @@ export function SiteFooter() {
               Services
             </div>
             <ul className="mt-5 space-y-2.5 text-sm text-white/60">
-              {SERVICES.map((s) =>
-                s === "Property Valuation" ? (
+              {SERVICES.map((s) => {
+                const to = FOOTER_LINKS[s];
+                return to ? (
                   <li key={s}>
                     <Link
-                      to="/services/property-valuation"
-                      className="text-white/80 transition-colors duration-200 hover:text-white"
+                      to={to}
+                      className="text-inverse-foreground/80 transition-colors duration-200 hover:text-inverse-foreground"
                     >
                       {s}
-                      <span className="ml-1.5 text-[11px] text-primary">· 8 BFIs</span>
-                    </Link>
-                  </li>
-                ) : FOOTER_LINKS[s] ? (
-                  <li key={s}>
-                    <Link
-                      to={FOOTER_LINKS[s]}
-                      className="text-white/80 transition-colors duration-200 hover:text-white"
-                    >
-                      {s}
+                      {s === "Property Valuation" && <span className="ml-1.5 text-[11px] text-primary">· 8 BFIs</span>}
                     </Link>
                   </li>
                 ) : (
                   <li key={s}>{s}</li>
-                ),
-              )}
+                );
+              })}
             </ul>
           </div>
 

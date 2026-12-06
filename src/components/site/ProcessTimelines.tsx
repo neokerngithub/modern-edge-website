@@ -167,11 +167,16 @@ const PROCESSES: {
 
 function StepGrid({ steps }: { steps: Step[] }) {
   return (
-    <ol className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ol className="grid min-w-0 gap-4 sm:grid-cols-4 lg:grid-cols-6 lg:gap-5">
       {steps.map((step, idx) => (
         <li
           key={step.title}
-          className="group flex min-w-0 flex-col rounded-[16px] border border-hairline bg-card p-6 md:p-7 transition-colors duration-500 hover:border-primary/50 motion-reduce:transition-none"
+          className={`group flex min-w-0 flex-col rounded-[16px] border border-hairline bg-card p-6 md:p-7 transition-colors duration-500 hover:border-primary/50 motion-reduce:transition-none sm:col-span-2 ${
+            steps.length % 2 === 1 && idx === steps.length - 1 ? "sm:col-start-2" : ""
+          } ${
+            steps.length % 3 === 1 && idx === steps.length - 1 ? "lg:col-start-3" :
+            steps.length % 3 === 2 && idx === steps.length - 2 ? "lg:col-start-2" : "lg:col-start-auto"
+          }`}
         >
           <span className="font-display text-sm font-semibold tabular-nums tracking-[0.18em] text-primary">
             {String(idx + 1).padStart(2, "0")}
@@ -188,7 +193,8 @@ function StepGrid({ steps }: { steps: Step[] }) {
 
 /** Full step grid for a single workflow — used on its own service page. */
 export function ProcessSteps({ process }: { process: ProcessKey }) {
-  const p = PROCESSES.find((x) => x.key === process)!;
+  const p = PROCESSES.find((x) => x.key === process);
+  if (!p) return null;
   return (
     <div>
       <p className="mb-9 max-w-prose text-[15px] leading-[1.75] text-ink-muted">{p.description}</p>

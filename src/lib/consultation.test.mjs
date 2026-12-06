@@ -35,7 +35,26 @@ test("all three intake fields are required before WhatsApp handoff", () => {
 
 test("every offered service can be handed off without losing punctuation", () => {
   for (const service of CONSULTATION_SERVICES) {
-    const url = createConsultationUrl("A & B", service, "Duhabi #6");
-    expect(new URL(url ?? "https://invalid.example").searchParams.get("text")).toContain(`• Name: A & B\n• Service: ${service}\n• Location: Duhabi #6`);
+    const url = createConsultationUrl("A & B", service, "Duhabi #6", "Site advice");
+    const description = service === "Other" ? "Other — Site advice" : service;
+    expect(new URL(url ?? "https://invalid.example").searchParams.get("text")).toContain(`• Name: A & B\n• Service: ${description}\n• Location: Duhabi #6`);
   }
+});
+
+test("Other requires a specific inquiry before WhatsApp handoff", () => {
+  expect(createConsultationUrl("Anish", "Other", "Duhabi")).toBeNull();
+  expect(createConsultationUrl("Anish", "Other", "Duhabi", "   ")).toBeNull();
+});
+
+test("Other includes trimmed inquiry details in the WhatsApp draft", () => {
+  const url = createConsultationUrl("Anish", "Other", "Duhabi", "  Site inspection & repair advice?  ");
+  expect(url).not.toBeNull();
+  expect(new URL(url ?? "https://invalid.example").searchParams.get("text")).toContain("• Service: Other — Site inspection & repair advice?");
+});
+
+test("switching from Other to a standard service excludes the custom inquiry", () => {
+  const url = createConsultationUrl("Anish", "Architecture", "Duhabi", "Old custom inquiry");
+  const message = new URL(url ?? "https://invalid.example").searchParams.get("text");
+  expect(message).toContain("• Service: Architecture\n");
+  expect(message).not.toContain("Old custom inquiry");
 });

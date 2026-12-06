@@ -46,7 +46,7 @@ export function Founders() {
           key={f.name}
           className="group flex flex-col rounded-[24px] border border-hairline bg-surface/60 p-6 sm:p-7 lg:p-8"
         >
-          <div className="flex items-center gap-3 text-ink-muted">
+          <div className="flex min-h-8 items-center gap-3 text-ink-muted">
             <span className="font-display text-xs tabular-nums tracking-[0.14em] text-primary">
               {f.initial}
             </span>
@@ -56,10 +56,10 @@ export function Founders() {
             </span>
           </div>
 
-          <h3 className="mt-4 font-display font-light text-3xl text-ink tracking-[-0.02em]">
+          <h3 className="mt-4 font-display font-light text-3xl text-ink tracking-normal xl:min-h-[72px]">
             {f.name}
           </h3>
-          <div className="mt-2 text-xs text-ink-muted">
+          <div className="mt-2 text-xs leading-relaxed text-ink-muted xl:min-h-10">
             {f.role} · {f.experience}
           </div>
 
@@ -78,7 +78,7 @@ export function Founders() {
             <p className="text-[15px] leading-[1.75] text-ink-muted">{f.bio}</p>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 xl:mt-auto xl:pt-6">
             <div className="text-[10px] uppercase tracking-[0.26em] text-ink-muted mb-4">
               Selected Professional Experience
             </div>

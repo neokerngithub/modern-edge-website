@@ -21,3 +21,5 @@
 - Mount one ConsultationProvider in the root layout and use shared ConsultationButton triggers; desktop mouse users go to Contact, while mobile and touch tablets use the Radix bottom sheet to avoid desktop WhatsApp friction.
 - Represent the consultation sheet with a same-page TanStack history state and dismiss it with history Back; this preserves router indices, page scroll and Android/browser back behavior without trapping ordinary navigation.
 - Keep WhatsApp inquiry encoding and validation in the browser-safe consultation helper; the handoff opens a draft, never claims delivery or stores personal information.
+- Keep the conditional Other inquiry field in Consultation and require its details in the browser-safe helper; standard services omit those details to prevent stale custom text in drafts.
+- Center incomplete process rows using span-based tracks in the shared step grid, preserving card widths and workflow order across service and Process pages.
